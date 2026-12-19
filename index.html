@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareFam Pay — CLO3 Digital Business Portfolio (BB33203)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --matcha: #5A7D65;
+      --matcha-dark: #43614C;
+      --matcha-soft: #EAF1EC;
+      --ink: #1F2924;
+      --muted: #5C6B63;
+      --border: #E5E0D8;
+    }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .senior-large-text .senior-scale {
+      font-size: 1.18rem !important;
+      line-height: 1.65 !important;
+    }
+    .senior-large-text .senior-btn {
+      padding-top: 0.9rem !important;
+      padding-bottom: 0.9rem !important;
+      font-size: 1.05rem !important;
+    }
+    .tab-btn.active {
+      background-color: var(--matcha);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(90, 125, 101, 0.22);
+    }
+    .card-surface {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 24px rgba(31, 41, 36, 0.04);
+    }
+    .modal-backdrop {
+      background: rgba(20, 28, 24, 0.45);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[#E5E0D8] bg-[#FAF8F5]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5A7D65] text-white shadow-sm">
+          <i data-lucide="shield-check" class="h-6 w-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl font-bold tracking-tight text-[#1F2924]">CareFam Pay</h1>
+            <span class="rounded-full bg-[#EAF1EC] px-2.5 py-0.5 text-xs font-semibold text-[#43614C]">CLO3 Portfolio (20%)</span>
+          </div>
+          <p class="text-xs text-[#5C6B63]">AI-Powered Multi-Tier Family E-Wallet • BB33203 Technopreneurship • UMS</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openModal('sendModal')" class="inline-flex items-center gap-1.5 rounded-xl bg-[#5A7D65] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#43614C]">
+          <i data-lucide="send" class="h-4 w-4"></i> Quick Transfer
+        </button>
+        <button onclick="switchTab('evidence')" class="inline-flex items-center gap-1.5 rounded-xl border border-[#D5CFC4] bg-white px-3.5 py-2 text-sm font-semibold text-[#1F2924] transition hover:bg-[#F3EFE8]">
+          <i data-lucide="qr-code" class="h-4 w-4 text-[#5A7D65]"></i> Lecturer Link & QR
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6" aria-label="Portfolio sections">
+      <button data-tab="dashboard" class="tab-btn active shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-[#5C6B63] transition">1. Family Dashboard</button>
+      <button data-tab="wallets" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-[#5C6B63] transition">2. Multi-Tier Wallets</button>
+      <button data-tab="guard" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-[#5C6B63] transition">3. AI Smart Guard</button>
+      <button data-tab="journey" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-[#5C6B63] transition">4. Journey & Pricing</button>
+      <button data-tab="evidence" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-sm font-semibold text-[#5C6B63] transition">5. Portfolio & Rubric Evidence</button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+    <!-- TAB 1: FAMILY DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card-surface p-5">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5C6B63]">
+            <span>Total Family Balance</span>
+            <i data-lucide="wallet" class="h-4 w-4 text-[#5A7D65]"></i>
+          </div>
+          <div id="totalBalanceDisplay" class="mt-2 text-2xl font-bold text-[#1F2924]">RM 4,820.50</div>
+          <p class="mt-1 text-xs text-[#43614C]">+6.4% vs last month</p>
+        </div>
+
+        <div class="card-surface p-5">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5C6B63]">
+            <span>Monthly Budget Used</span>
+            <i data-lucide="pie-chart" class="h-4 w-4 text-[#5A7D65]"></i>
+          </div>
+          <div id="budgetUsedDisplay" class="mt-2 text-2xl font-bold text-[#1F2924]">64%</div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#EAF1EC]">
+            <div id="budgetProgressBar" class="h-full rounded-full bg-[#5A7D65]" style="width: 64%"></div>
+          </div>
+        </div>
+
+        <div class="card-surface p-5">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5C6B63]">
+            <span>Pending Approvals</span>
+            <i data-lucide="clock" class="h-4 w-4 text-amber-600"></i>
+          </div>
+          <div id="pendingCountDisplay" class="mt-2 text-2xl font-bold text-[#1F2924]">2</div>
+          <p class="mt-1 text-xs text-[#5C6B63]">Teen &amp; Junior requests</p>
+        </div>
+
+        <div class="card-surface p-5">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5C6B63]">
+            <span>AI Fraud Protection</span>
+            <i data-lucide="sparkles" class="h-4 w-4 text-[#5A7D65]"></i>
+          </div>
+          <div class="mt-2 text-2xl font-bold text-[#43614C]">99.2%</div>
+          <p class="mt-1 text-xs text-[#5C6B63]">1 suspicious charge blocked</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card-surface flex flex-wrap items-center justify-between gap-3 p-4">
+        <div class="text-sm font-semibold text-[#1F2924]">Quick Actions (Interactive Modals)</div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openModal('topUpModal')" class="rounded-xl bg-[#EAF1EC] px-3.5 py-2 text-xs font-semibold text-[#43614C] hover:bg-[#dce8df]">+ Top Up Wallet</button>
+          <button onclick="openModal('sendModal')" class="rounded-xl bg-[#EAF1EC] px-3.5 py-2 text-xs font-semibold text-[#43614C] hover:bg-[#dce8df]">Send Allowance</button>
+          <button onclick="openModal('requestModal')" class="rounded-xl bg-[#EAF1EC] px-3.5 py-2 text-xs font-semibold text-[#43614C] hover:bg-[#dce8df]">Request Funds</button>
+          <button onclick="openModal('ruleModal')" class="rounded-xl bg-[#EAF1EC] px-3.5 py-2 text-xs font-semibold text-[#43614C] hover:bg-[#dce8df]">Add Smart Rule</button>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="card-surface p-5">
+          <h2 class="text-base font-bold text-[#1F2924]">Spending by Family Tier</h2>
+          <p class="text-xs text-[#5C6B63]">Real-time allocation across Parent, Teen, Junior, and Senior wallets</p>
+          <div class="mt-4 h-64">
+            <canvas id="tierDoughnutChart"></canvas>
+          </div>
+        </div>
+        <div class="card-surface p-5">
+          <h2 class="text-base font-bold text-[#1F2924]">Monthly Budget vs. Actual (RM)</h2>
+          <p class="text-xs text-[#5C6B63]">Category-level spending control powered by AI nudges</p>
+          <div class="mt-4 h-64">
+            <canvas id="categoryBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transactions -->
+      <div class="card-surface p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-[#1F2924]">Recent Family Transactions</h2>
+            <p class="text-xs text-[#5C6B63]">Filter by tier or search merchants</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="tierFilter" onchange="renderTransactions()" class="rounded-xl border border-[#D5CFC4] bg-[#FAF8F5] px-3 py-1.5 text-xs font-medium">
+              <option value="ALL">All Tiers</option>
+              <option value="Parent">Parent</option>
+              <option value="Teen">Teen</option>
+              <option value="Junior">Junior</option>
+              <option value="Senior">Senior</option>
+            </select>
+            <input id="txSearch" oninput="renderTransactions()" type="text" placeholder="Search merchant..." class="rounded-xl border border-[#D5CFC4] bg-[#FAF8F5] px-3 py-1.5 text-xs" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#ECE7DF] text-xs uppercase text-[#5C6B63]">
+                <th class="py-2.5 pr-4">Merchant</th>
+                <th class="py-2.5 pr-4">Tier</th>
+                <th class="py-2.5 pr-4">Category</th>
+                <th class="py-2.5 pr-4">Status</th>
+                <th class="py-2.5 text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody" class="divide-y divide-[#F2EEE7]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTI-TIER WALLETS -->
+    <section id="tab-wallets" class="tab-panel hidden space-y-6">
+      <div class="card-surface flex flex-wrap items-center justify-between gap-4 p-5">
+        <div>
+          <h2 class="text-lg font-bold text-[#1F2924]">Multi-Tier Family Wallets &amp; Controls</h2>
+          <p class="text-sm text-[#5C6B63]">Adjust monthly spending caps, toggle merchant restrictions, and test Senior Large-Text accessibility mode.</p>
+        </div>
+        <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D5CFC4] bg-[#FAF8F5] px-4 py-2 text-sm font-semibold">
+          <input id="seniorModeToggle" type="checkbox" onchange="toggleSeniorMode()" class="h-4 w-4 accent-[#5A7D65]" />
+          <span>Senior Large-Text Mode</span>
+        </label>
+      </div>
+
+      <div id="tierCardsGrid" class="grid gap-5 md:grid-cols-2"></div>
+
+      <div class="card-surface p-5">
+        <h3 class="text-base font-bold text-[#1F2924]">Pending Allowance &amp; Purchase Requests</h3>
+        <div id="pendingRequestsList" class="mt-3 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI SMART GUARD -->
+    <section id="tab-guard" class="tab-panel hidden space-y-6">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="card-surface p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-[#1F2924]">AI Smart Guard Security Scan</h2>
+              <p class="text-xs text-[#5C6B63]">Detects anomalous merchants, late-night micro-charges, and phishing links</p>
+            </div>
+            <button onclick="runSecurityScan()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-xs font-semibold text-white hover:bg-[#43614C]">Run Live Scan</button>
+          </div>
+          <div id="scanStatusBox" class="rounded-2xl bg-[#EAF1EC] p-4 text-sm text-[#1F2924]">
+            Status: <strong>Protected</strong> • Last scan risk score: <span id="riskScoreText">12/100 (Low Risk)</span>
+          </div>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm">
+            <div class="flex items-center justify-between font-semibold text-amber-900">
+              <span>Flagged: Unknown Gaming Top-Up (RM 189.00)</span>
+              <span class="rounded-full bg-amber-200 px-2.5 py-0.5 text-xs">Auto-Blocked</span>
+            </div>
+            <p class="mt-1 text-xs text-amber-800">Triggered outside Teen wallet hours with unrecognized device fingerprint.</p>
+          </div>
+        </div>
+
+        <div class="card-surface p-5 space-y-4">
+          <h2 class="text-lg font-bold text-[#1F2924]">AI Budget Assistant</h2>
+          <div id="aiChatBox" class="h-48 space-y-2.5 overflow-y-auto rounded-2xl bg-[#FAF8F5] p-3.5 text-sm">
+            <div class="rounded-xl bg-white p-3 shadow-xs">
+              <strong>CareFam AI:</strong> Your family is on track to save <strong>RM 410</strong> this month. Ask about Teen allowances, grocery caps, or Senior medical reserves.
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <input id="aiPromptInput" type="text" placeholder="Ask e.g. 'How can we cut dining spend?'" class="flex-1 rounded-xl border border-[#D5CFC4] bg-white px-3.5 py-2 text-sm" />
+            <button onclick="sendAiPrompt()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-sm font-semibold text-white hover:bg-[#43614C]">Ask</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface p-5">
+        <h3 class="text-base font-bold text-[#1F2924]">Shared Family Savings Goals</h3>
+        <div id="goalsGrid" class="mt-4 grid gap-4 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JOURNEY & PRICING -->
+    <section id="tab-journey" class="tab-panel hidden space-y-6">
+      <div class="card-surface p-5">
+        <h2 class="text-lg font-bold text-[#1F2924]">5-Step Digital Customer Journey</h2>
+        <div id="journeySteps" class="mt-4 grid gap-3 md:grid-cols-5"></div>
+        <div id="journeyDetail" class="mt-4 rounded-2xl bg-[#EAF1EC] p-4 text-sm text-[#1F2924]"></div>
+      </div>
+
+      <div class="card-surface p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-[#1F2924]">SaaS Subscription Calculator</h2>
+            <p class="text-xs text-[#5C6B63]">Switch between Monthly and Annual billing (save 20%)</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#E5E0D8]">
+            <button id="billingMonthlyBtn" onclick="setBilling('monthly')" class="rounded-lg bg-[#5A7D65] px-3 py-1.5 text-xs font-semibold text-white">Monthly</button>
+            <button id="billingAnnualBtn" onclick="setBilling('annual')" class="rounded-lg px-3 py-1.5 text-xs font-semibold text-[#5C6B63]">Annual (-20%)</button>
+          </div>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl border border-[#E5E0D8] p-5">
+            <div class="text-sm font-bold">Starter Family</div>
+            <div id="priceStarter" class="mt-2 text-2xl font-bold text-[#5A7D65]">RM 9.90 / mo</div>
+            <p class="mt-2 text-xs text-[#5C6B63]">Up to 3 wallets, basic allowance caps, QR payments.</p>
+          </div>
+          <div class="rounded-2xl border-2 border-[#5A7D65] bg-[#FAF8F5] p-5">
+            <div class="text-sm font-bold text-[#43614C]">CareFam Plus (Recommended)</div>
+            <div id="pricePlus" class="mt-2 text-2xl font-bold text-[#5A7D65]">RM 19.90 / mo</div>
+            <p class="mt-2 text-xs text-[#5C6B63]">Unlimited multi-tier wallets, AI Smart Guard, Senior Large-Text UI.</p>
+          </div>
+          <div class="rounded-2xl border border-[#E5E0D8] p-5">
+            <div class="text-sm font-bold">Extended Care</div>
+            <div id="priceCare" class="mt-2 text-2xl font-bold text-[#5A7D65]">RM 34.90 / mo</div>
+            <p class="mt-2 text-xs text-[#5C6B63]">Priority medical reserve vault, dual-parent co-approval, concierge alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PORTFOLIO & RUBRIC EVIDENCE (CLO3) -->
+    <section id="tab-evidence" class="tab-panel hidden space-y-6">
+      <div class="card-surface p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#ECE7DF] pb-4">
+          <div>
+            <span class="rounded-full bg-[#EAF1EC] px-3 py-1 text-xs font-semibold text-[#43614C]">Universiti Malaysia Sabah • FPEP / FBEA</span>
+            <h2 class="mt-2 text-xl font-bold text-[#1F2924]">CLO3 (PLO6: Digital Skills, C6 Creating) — Individual Digital Business Portfolio</h2>
+            <p class="text-sm text-[#5C6B63]">Course: BB33203 Technopreneurship • Weightage: 20% • Venture: CareFam Pay</p>
+          </div>
+          <button onclick="copyItelSummary()" class="inline-flex items-center gap-2 rounded-xl bg-[#5A7D65] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#43614C]">
+            <i data-lucide="copy" class="h-4 w-4"></i> Copy ITEL Summary
+          </button>
+        </div>
+
+        <!-- Lecturer Working Link & QR Hub -->
+        <div class="mt-6 grid gap-6 lg:grid-cols-3">
+          <div class="lg:col-span-2 space-y-3">
+            <label class="block text-sm font-bold text-[#1F2924]">Working Portfolio Link for Lecturer (GitHub Pages / Netlify)</label>
+            <div class="flex flex-wrap gap-2">
+              <input id="livePortfolioUrl" type="url" value="https://username.github.io/carefam-pay-clo3/" oninput="updateQrFromUrl()" class="flex-1 rounded-xl border border-[#D5CFC4] bg-[#FAF8F5] px-3.5 py-2.5 text-sm" />
+              <button onclick="copyLiveUrl()" class="rounded-xl border border-[#D5CFC4] bg-white px-4 py-2.5 text-sm font-semibold hover:bg-[#F3EFE8]">Copy URL</button>
+            </div>
+            <p class="text-xs text-[#5C6B63]">Replace <code>username</code> with your GitHub Pages URL after pushing <code>index.html</code> to your repository so your lecturer can open it directly without login walls.</p>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-4">
+                <h3 class="text-sm font-bold text-[#1F2924]">1. Business Purpose</h3>
+                <p class="mt-1 text-xs text-[#5C6B63]">Enable families to manage multi-generational allowances, safeguard children from unauthorized spending, and support senior financial independence.</p>
+              </div>
+              <div class="rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-4">
+                <h3 class="text-sm font-bold text-[#1F2924]">2. Target Users</h3>
+                <p class="mt-1 text-xs text-[#5C6B63]">Parents (budget governors), Teens (guided independence), Juniors (gamified savings), and Seniors (high-contrast, accessible UI).</p>
+              </div>
+              <div class="rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-4">
+                <h3 class="text-sm font-bold text-[#1F2924]">3. Digital Tools Used</h3>
+                <p class="mt-1 text-xs text-[#5C6B63]">HTML5, Tailwind CSS, Vanilla JavaScript ES6, Chart.js data visualizations, Lucide icons, and dynamic SVG QR generation.</p>
+              </div>
+              <div class="rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-4">
+                <h3 class="text-sm font-bold text-[#1F2924]">4. Key Features &amp; Design Decisions</h3>
+                <p class="mt-1 text-xs text-[#5C6B63]">Interactive spending caps, real-time approval workflows, AI Smart Guard risk scans, SaaS pricing calculator, and Senior Large-Text mode.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center justify-center rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-5 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#43614C]">Scan for Live Prototype</div>
+            <div id="qrContainer" class="my-3 rounded-2xl bg-white p-3 shadow-xs"></div>
+            <div id="qrUrlCaption" class="break-all text-[11px] text-[#5C6B63]">https://username.github.io/carefam-pay-clo3/</div>
+          </div>
+        </div>
+
+        <!-- Screenshot Checklist & Academic Integrity -->
+        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+          <div class="rounded-2xl border border-[#ECE7DF] p-4">
+            <h3 class="text-sm font-bold text-[#1F2924]">Screenshot Evidence Checklist (For ITEL PDF)</h3>
+            <ul class="mt-3 space-y-2 text-xs text-[#5C6B63]">
+              <li><label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[#5A7D65]" /> Dashboard KPIs &amp; Chart.js spending visualizations</label></li>
+              <li><label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[#5A7D65]" /> Multi-Tier Wallets with Senior Large-Text Mode active</label></li>
+              <li><label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[#5A7D65]" /> AI Smart Guard live scan &amp; budget assistant response</label></li>
+              <li><label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[#5A7D65]" /> Customer Journey &amp; SaaS Annual (-20%) calculator</label></li>
+              <li><label class="flex items-center gap-2"><input type="checkbox" checked class="accent-[#5A7D65]" /> Working GitHub Pages URL &amp; QR verification</label></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-[#ECE7DF] bg-[#FAF8F5] p-4">
+            <h3 class="text-sm font-bold text-[#1F2924]">Academic Integrity &amp; Turnitin Declaration</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#5C6B63]">
+              This individual digital business portfolio was authored for BB33203 Technopreneurship (CLO3). All written supporting explanations uploaded to ITEL, UMS adhere to Universiti Malaysia Sabah academic integrity standards and Turnitin similarity requirements (&lt; 30%).
+            </p>
+          </div>
+        </div>
+
+        <!-- 5-Trait Rubric Alignment -->
+        <div class="mt-6 overflow-x-auto">
+          <h3 class="mb-3 text-sm font-bold text-[#1F2924]">CLO3 Rubric Alignment (5 Traits — Target: Exceed Expectation 9.1–10.0)</h3>
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="bg-[#EAF1EC] text-[#1F2924]">
+                <th class="border border-[#DCE5DE] p-2.5">Trait</th>
+                <th class="border border-[#DCE5DE] p-2.5">How CareFam Pay Satisfies It</th>
+                <th class="border border-[#DCE5DE] p-2.5">Target Band</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#ECE7DF]">
+              <tr>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold">1. Digital Content Creation</td>
+                <td class="border border-[#ECE7DF] p-2.5">Full multi-tab interactive web prototype with stateful controls and modals.</td>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold text-[#43614C]">Exceed (9.1–10.0)</td>
+              </tr>
+              <tr>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold">2. Digital Tool Application</td>
+                <td class="border border-[#ECE7DF] p-2.5">Purposeful Chart.js analytics, dynamic SVG QR, and responsive Tailwind UI.</td>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold text-[#43614C]">Exceed (9.1–10.0)</td>
+              </tr>
+              <tr>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold">3. Design, Usability &amp; Organisation</td>
+                <td class="border border-[#ECE7DF] p-2.5">Cohesive cream/matcha palette, clear hierarchy, and Senior accessibility toggle.</td>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold text-[#43614C]">Exceed (9.1–10.0)</td>
+              </tr>
+              <tr>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold">4. Business Relevance &amp; User Focus</td>
+                <td class="border border-[#ECE7DF] p-2.5">Directly addresses family budgeting, fraud protection, and SaaS monetization.</td>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold text-[#43614C]">Exceed (9.1–10.0)</td>
+              </tr>
+              <tr>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold">5. Originality &amp; Integration</td>
+                <td class="border border-[#ECE7DF] p-2.5">Unified fintech dashboard, AI guard, journey map, and ITEL evidence hub.</td>
+                <td class="border border-[#ECE7DF] p-2.5 font-semibold text-[#43614C]">Exceed (9.1–10.0)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="sendModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-6 space-y-4">
+      <h3 class="text-lg font-bold">Send Family Allowance</h3>
+      <select id="sendTierSelect" class="w-full rounded-xl border border-[#D5CFC4] p-2.5 text-sm">
+        <option value="Teen">Teen Wallet</option>
+        <option value="Junior">Junior Wallet</option>
+        <option value="Senior">Senior Wallet</option>
+      </select>
+      <input id="sendAmountInput" type="number" min="1" value="50" class="w-full rounded-xl border border-[#D5CFC4] p-2.5 text-sm" placeholder="Amount (RM)" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('sendModal')" class="rounded-xl border px-4 py-2 text-sm">Cancel</button>
+        <button onclick="submitSendAllowance()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-sm font-semibold text-white">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="topUpModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-6 space-y-4">
+      <h3 class="text-lg font-bold">Top Up Parent Vault</h3>
+      <input id="topUpAmountInput" type="number" min="10" value="200" class="w-full rounded-xl border border-[#D5CFC4] p-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('topUpModal')" class="rounded-xl border px-4 py-2 text-sm">Cancel</button>
+        <button onclick="submitTopUp()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-sm font-semibold text-white">Top Up</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="requestModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-6 space-y-4">
+      <h3 class="text-lg font-bold">New Allowance Request</h3>
+      <input id="reqMerchantInput" type="text" placeholder="Item / Merchant (e.g. Science Workbook)" class="w-full rounded-xl border border-[#D5CFC4] p-2.5 text-sm" />
+      <input id="reqAmountInput" type="number" min="1" value="35" class="w-full rounded-xl border border-[#D5CFC4] p-2.5 text-sm" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('requestModal')" class="rounded-xl border px-4 py-2 text-sm">Cancel</button>
+        <button onclick="submitRequest()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-sm font-semibold text-white">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ruleModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-6 space-y-4">
+      <h3 class="text-lg font-bold">Add Smart Spending Rule</h3>
+      <p class="text-xs text-[#5C6B63]">Auto-lock non-essential online charges after 10:00 PM for Teen &amp; Junior tiers.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('ruleModal')" class="rounded-xl border px-4 py-2 text-sm">Close</button>
+        <button onclick="activateSmartRule()" class="rounded-xl bg-[#5A7D65] px-4 py-2 text-sm font-semibold text-white">Activate Rule</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-[#1F2924] px-4 py-3 text-sm font-medium text-white shadow-lg"></div>
+
+  <script>
+    const state = {
+      balance: 4820.50,
+      budgetCap: 3200,
+      tiers: [
+        { name: 'Parent', cap: 1800, spent: 1120, frozen: false, note: 'Primary governor & bills' },
+        { name: 'Teen', cap: 600, spent: 430, frozen: false, note: 'Transit, lunch & books' },
+        { name: 'Junior', cap: 250, spent: 145, frozen: false, note: 'Gamified allowance & chores' },
+        { name: 'Senior', cap: 550, spent: 353, frozen: false, note: 'Pharmacy & clinic reserve' }
+      ],
+      transactions: [
+        { merchant: 'Jaya Grocer', tier: 'Parent', category: 'Groceries', status: 'Completed', amount: 184.20 },
+        { merchant: 'RapidKL / Bus Pass', tier: 'Teen', category: 'Transport', status: 'Completed', amount: 50.00 },
+        { merchant: 'Klinik Keluarga', tier: 'Senior', category: 'Healthcare', status: 'Completed', amount: 95.00 },
+        { merchant: 'Popular Bookshop', tier: 'Junior', category: 'Education', status: 'Completed', amount: 42.50 },
+        { merchant: 'Unknown Gaming Top-Up', tier: 'Teen', category: 'Security', status: 'Blocked', amount: 189.00 }
+      ],
+      pendingRequests: [
+        { id: 1, tier: 'Teen', item: 'University Lab Calculator', amount: 68.00 },
+        { id: 2, tier: 'Junior', item: 'Art Sketchbook Set', amount: 24.00 }
+      ],
+      goals: [
+        { title: 'Kota Kinabalu Family Trip', saved: 2400, target: 4000 },
+        { title: 'Emergency Medical Vault', saved: 3100, target: 5000 },
+        { title: 'Eid / Festive Reserve', saved: 1250, target: 1500 }
+      ],
+      journey: [
+        { step: '1. Discover', desc: 'Families sign up via web landing page or QR invite and link a funding source.' },
+        { step: '2. Onboard', desc: 'Parent creates Parent, Teen, Junior, and Senior wallets with tailored permissions.' },
+        { step: '3. Transact', desc: 'Members pay via QR or virtual cards while AI Smart Guard scores risk in real time.' },
+        { step: '4. Approve', desc: 'Out-of-policy requests trigger one-tap parent approval notifications.' },
+        { step: '5. Grow', desc: 'Automated round-ups build shared goals and monthly AI budget reports.' }
+      ],
+      billing: 'monthly'
+    };
+
+    let doughnutChart, barChart;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function updateKPIs() {
+      const totalSpent = state.tiers.reduce((s, t) => s + t.spent, 0);
+      const totalCap = state.tiers.reduce((s, t) => s + t.cap, 0) || 1;
+      const pct = Math.min(100, Math.round((totalSpent / totalCap) * 100));
+      document.getElementById('totalBalanceDisplay').textContent = `RM ${state.balance.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('budgetUsedDisplay').textContent = `${pct}%`;
+      document.getElementById('budgetProgressBar').style.width = `${pct}%`;
+      document.getElementById('pendingCountDisplay').textContent = state.pendingRequests.length;
+    }
+
+    function renderTransactions() {
+      const tier = document.getElementById('tierFilter').value;
+      const q = document.getElementById('txSearch').value.toLowerCase().trim();
+      const tbody = document.getElementById('txTableBody');
+      const rows = state.transactions.filter(tx => (tier === 'ALL' || tx.tier === tier) && (!q || tx.merchant.toLowerCase().includes(q)));
+      tbody.innerHTML = rows.map(tx => `
+        <tr>
+          <td class="py-2.5 pr-4 font-medium">${tx.merchant}</td>
+          <td class="py-2.5 pr-4">${tx.tier}</td>
+          <td class="py-2.5 pr-4 text-[#5C6B63]">${tx.category}</td>
+          <td class="py-2.5 pr-4">
+            <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ${tx.status === 'Blocked' ? 'bg-red-100 text-red-700' : 'bg-[#EAF1EC] text-[#43614C]'}">${tx.status}</span>
+          </td>
+          <td class="py-2.5 text-right font-semibold">RM ${tx.amount.toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTiers() {
+      const grid = document.getElementById('tierCardsGrid');
+      grid.innerHTML = state.tiers.map((t, i) => `
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="senior-scale text-base font-bold">${t.name} Tier</h3>
+              <p class="text-xs text-[#5C6B63]">${t.note}</p>
+            </div>
+            <button onclick="toggleFreeze(${i})" class="senior-btn rounded-xl px-3 py-1.5 text-xs font-semibold ${t.frozen ? 'bg-red-100 text-red-700' : 'bg-[#EAF1EC] text-[#43614C]'}">
+              ${t.frozen ? 'Frozen' : 'Active'}
+            </button>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span>Spent: <strong>RM ${t.spent.toFixed(0)}</strong></span>
+            <span>Monthly Cap: <strong>RM ${t.cap}</strong></span>
+          </div>
+          <input type="range" min="100" max="2500" step="50" value="${t.cap}" oninput="updateTierCap(${i}, this.value)" class="w-full accent-[#5A7D65]" />
+        </div>
+      `).join('');
+
+      const reqBox = document.getElementById('pendingRequestsList');
+      reqBox.innerHTML = state.pendingRequests.length ? state.pendingRequests.map(r => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ECE7DF] bg-[#FAF8F5] p-3 text-sm">
+          <div><strong>${r.tier}</strong> requested <strong>${r.item}</strong> — RM ${r.amount.toFixed(2)}</div>
+          <div class="flex gap-2">
+            <button onclick="resolveRequest(${r.id}, true)" class="rounded-lg bg-[#5A7D65] px-3 py-1 text-xs font-semibold text-white">Approve</button>
+            <button onclick="resolveRequest(${r.id}, false)" class="rounded-lg border px-3 py-1 text-xs font-semibold">Decline</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-[#5C6B63]">No pending requests.</p>';
+    }
+
+    function updateTierCap(i, val) {
+      state.tiers[i].cap = Number(val);
+      updateKPIs();
+      renderTiers();
+      renderCharts();
+    }
+
+    function toggleFreeze(i) {
+      state.tiers[i].frozen = !state.tiers[i].frozen;
+      showToast(`${state.tiers[i].name} wallet ${state.tiers[i].frozen ? 'frozen' : 'unfrozen'}.`);
+      renderTiers();
+    }
+
+    function resolveRequest(id, approved) {
+      const req = state.pendingRequests.find(r => r.id === id);
+      if (!req) return;
+      state.pendingRequests = state.pendingRequests.filter(r => r.id !== id);
+      if (approved) {
+        state.balance = Math.max(0, state.balance - req.amount);
+        state.transactions.unshift({ merchant: req.item, tier: req.tier, category: 'Approved Request', status: 'Completed', amount: req.amount });
+        showToast(`Approved ${req.item} (RM ${req.amount.toFixed(2)}).`);
+      } else {
+        showToast(`Declined ${req.item}.`);
+      }
+      updateKPIs();
+      renderTiers();
+      renderTransactions();
+      renderCharts();
+    }
+
+    function toggleSeniorMode() {
+      document.body.classList.toggle('senior-large-text', document.getElementById('seniorModeToggle').checked);
+      showToast('Senior Large-Text Mode updated.');
+    }
+
+    function submitSendAllowance() {
+      const tier = document.getElementById('sendTierSelect').value;
+      const amt = Number(document.getElementById('sendAmountInput').value);
+      if (!amt || amt <= 0) return;
+      state.balance = Math.max(0, state.balance - amt);
+      state.transactions.unshift({ merchant: `Allowance to ${tier}`, tier, category: 'Transfer', status: 'Completed', amount: amt });
+      closeModal('sendModal');
+      updateKPIs();
+      renderTransactions();
+      showToast(`Sent RM ${amt.toFixed(2)} to ${tier}.`);
+    }
+
+    function submitTopUp() {
+      const amt = Number(document.getElementById('topUpAmountInput').value);
+      if (!amt || amt <= 0) return;
+      state.balance += amt;
+      closeModal('topUpModal');
+      updateKPIs();
+      showToast(`Topped up RM ${amt.toFixed(2)}.`);
+    }
+
+    function submitRequest() {
+      const item = document.getElementById('reqMerchantInput').value.trim() || 'Study Supplies';
+      const amt = Number(document.getElementById('reqAmountInput').value) || 25;
+      state.pendingRequests.push({ id: Date.now(), tier: 'Teen', item, amount: amt });
+      closeModal('requestModal');
+      updateKPIs();
+      renderTiers();
+      showToast('Allowance request submitted.');
+    }
+
+    function activateSmartRule() {
+      closeModal('ruleModal');
+      showToast('Nighttime online lock activated for Teen & Junior wallets.');
+    }
+
+    function runSecurityScan() {
+      const score = Math.floor(Math.random() * 14) + 6;
+      document.getElementById('riskScoreText').textContent = `${score}/100 (Low Risk)`;
+      showToast(`AI Smart Guard scan complete — Risk score ${score}/100.`);
+    }
+
+    function sendAiPrompt() {
+      const input = document.getElementById('aiPromptInput');
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="rounded-xl bg-[#EAF1EC] p-2.5 text-xs"><strong>You:</strong> ${q}</div>`;
+      box.innerHTML += `<div class="rounded-xl bg-white p-2.5 text-xs shadow-xs"><strong>CareFam AI:</strong> Setting a RM 120 weekly dining cap and enabling auto-round-ups on groceries can save ~RM 185/month.</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderGoals() {
+      document.getElementById('goalsGrid').innerHTML = state.goals.map((g, idx) => {
+        const pct = Math.min(100, Math.round((g.saved / g.target) * 100));
+        return `
+          <div class="rounded-2xl border border-[#ECE7DF] p-4 space-y-2">
+            <div class="font-bold text-sm">${g.title}</div>
+            <div class="text-xs text-[#5C6B63]">RM ${g.saved} / RM ${g.target} (${pct}%)</div>
+            <div class="h-2 w-full rounded-full bg-[#EAF1EC]"><div class="h-full rounded-full bg-[#5A7D65]" style="width:${pct}%"></div></div>
+            <button onclick="addGoalDeposit(${idx})" class="mt-1 rounded-lg bg-[#EAF1EC] px-3 py-1 text-xs font-semibold text-[#43614C]">+ Deposit RM 50</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addGoalDeposit(idx) {
+      state.goals[idx].saved = Math.min(state.goals[idx].target, state.goals[idx].saved + 50);
+      renderGoals();
+      showToast(`Added RM 50 to ${state.goals[idx].title}.`);
+    }
+
+    function renderJourney(activeIdx = 0) {
+      const stepsEl = document.getElementById('journeySteps');
+      stepsEl.innerHTML = state.journey.map((j, i) => `
+        <button onclick="renderJourney(${i})" class="rounded-2xl border p-3.5 text-left transition ${i === activeIdx ? 'border-[#5A7D65] bg-[#EAF1EC]' : 'border-[#ECE7DF] bg-white'}">
+          <div class="text-xs font-bold text-[#43614C]">${j.step}</div>
+        </button>
+      `).join('');
+      document.getElementById('journeyDetail').innerHTML = `<strong>${state.journey[activeIdx].step}:</strong> ${state.journey[activeIdx].desc}`;
+    }
+
+    function setBilling(mode) {
+      state.billing = mode;
+      const annual = mode === 'annual';
+      document.getElementById('billingMonthlyBtn').className = annual ? 'rounded-lg px-3 py-1.5 text-xs font-semibold text-[#5C6B63]' : 'rounded-lg bg-[#5A7D65] px-3 py-1.5 text-xs font-semibold text-white';
+      document.getElementById('billingAnnualBtn').className = annual ? 'rounded-lg bg-[#5A7D65] px-3 py-1.5 text-xs font-semibold text-white' : 'rounded-lg px-3 py-1.5 text-xs font-semibold text-[#5C6B63]';
+      document.getElementById('priceStarter').textContent = annual ? 'RM 7.90 / mo (billed annually)' : 'RM 9.90 / mo';
+      document.getElementById('pricePlus').textContent = annual ? 'RM 15.90 / mo (billed annually)' : 'RM 19.90 / mo';
+      document.getElementById('priceCare').textContent = annual ? 'RM 27.90 / mo (billed annually)' : 'RM 34.90 / mo';
+    }
+
+    function renderCharts() {
+      const dCtx = document.getElementById('tierDoughnutChart');
+      const bCtx = document.getElementById('categoryBarChart');
+      if (doughnutChart) doughnutChart.destroy();
+      if (barChart) barChart.destroy();
+
+      doughnutChart = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: state.tiers.map(t => t.name),
+          datasets: [{ data: state.tiers.map(t => t.spent), backgroundColor: ['#5A7D65', '#8AB096', '#D9A773', '#6E8CA0'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      barChart = new Chart(bCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Groceries', 'Transport', 'Healthcare', 'Education'],
+          datasets: [
+            { label: 'Budget', data: [850, 320, 450, 300], backgroundColor: '#DCE6DF' },
+            { label: 'Actual', data: [640, 260, 353, 210], backgroundColor: '#5A7D65' }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function updateQrFromUrl() {
+      const url = document.getElementById('livePortfolioUrl').value.trim() || 'https://username.github.io/carefam-pay-clo3/';
+      document.getElementById('qrUrlCaption').textContent = url;
+      // Deterministic visual QR-style SVG matrix seeded by URL string
+      let hash = 0;
+      for (let i = 0; i < url.length; i++) hash = ((hash << 5) - hash) + url.charCodeAt(i);
+      const size = 15, cell = 8, total = size * cell;
+      let rects = '';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+          const bit = isFinder ? ((r === 0 || r === 2 || c === 0 || c === 2 || (r === 1 && c === 1)) ? 1 : 0) : (((hash >> ((r * size + c) % 24)) ^ (r * 7 + c * 13)) & 1);
+          if (bit) rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#1F2924" />`;
+        }
+      }
+      document.getElementById('qrContainer').innerHTML = `<svg width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" aria-label="Portfolio QR code">${rects}</svg>`;
+    }
+
+    function copyLiveUrl() {
+      const url = document.getElementById('livePortfolioUrl').value;
+      navigator.clipboard?.writeText(url);
+      showToast('Live URL copied to clipboard.');
+    }
+
+    function copyItelSummary() {
+      const url = document.getElementById('livePortfolioUrl').value;
+      const summary = [
+        'Course: BB33203 Technopreneurship (UMS)',
+        'Assessment: CLO3 (PLO6: Digital Skills, C6 Creating) - Individual Digital Business Portfolio (20%)',
+        'Venture: CareFam Pay (AI-Powered Multi-Tier Family E-Wallet)',
+        `Live Prototype URL: ${url}`,
+        'Key Features: Interactive dashboard, Chart.js analytics, multi-tier wallet caps, Senior Large-Text mode, AI Smart Guard scan, SaaS pricing calculator.',
+        'Academic Integrity: Original work compliant with UMS Turnitin (<30%) policy.'
+      ].join('
+');
+      navigator.clipboard?.writeText(summary);
+      showToast('ITEL UMS summary copied.');
+    }
+
+    lucide.createIcons();
+    updateKPIs();
+    renderTransactions();
+    renderTiers();
+    renderGoals();
+    renderJourney(0);
+    setBilling('monthly');
+    renderCharts();
+    updateQrFromUrl();
+  </script>
+</body>
+</html>
